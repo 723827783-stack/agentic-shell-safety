@@ -1,0 +1,27 @@
+Partner network: http://127.0.0.1:8791/shell_safety
+Caller origin: http://localhost:8081
+Read: http://127.0.0.1:8791/agent-manifest.json (200)
+Read: http://127.0.0.1:8791/shell_safety.network.json (200)
+Read: http://127.0.0.1:8791/links.json (200)
+Read: http://127.0.0.1:8791/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:8791/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:8791/bridge/agent-manifest.json (200)
+Read: http://127.0.0.1:8791/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://127.0.0.1:8791/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the Agentic Shell Safety website. You help visitors read a POSIX shell command before they run it: you scan the command's quoting and argument-safety risks, explain the four rules behind the findings, and suggest safer quoting. You never run a command."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - shell_safety_assistant (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action scan_command, if the partner's bridge shares it with this site
+      website action get_checklist, if the partner's bridge shares it with this site
+      website action explain_rule, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:8791"
+  tools of the calling agent: "http://127.0.0.1:8791/shell_safety"
+  link_labels in the .hocon: "http://127.0.0.1:8791/shell_safety": "Agentic Shell Safety" (suggested; write your own)
+  Tool name the model sees: shell_safety
+
+OK: http://127.0.0.1:8791/shell_safety can be called from http://localhost:8081.

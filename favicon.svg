@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Agentic Shell Safety">
+  <rect width="64" height="64" rx="14" fill="#1f5c4d"/>
+  <path d="M15 21l10 11-10 11" fill="none" stroke="#fffdf7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 43h16" fill="none" stroke="#f0b35a" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

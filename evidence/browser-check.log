@@ -1,0 +1,18 @@
+BROWSER_FACTS {"title":"Agentic Shell Safety — see what the shell will do with your command","status":"Assistant needs your AI provider key. Add it in AI model settings below.","rules":4,"samples":7,"findings":2,"words":3,"chips":["2 high"],"resultTitle":"Scan result","scannerState":"high","input":"echo 'It\\'s fine'","appMounted":"ns-composed-app","rulesText":["Embedding a literal single quote","Spaces, globs and option-like values","Quote expansions; never re-parse data as code","Pass argv arrays, not shell strings"],"docHeight":7955}
+wrote full-page-1440.png 1440 7955
+wrote scanner-top-1440.png
+wrote scanner-result-1440.png
+wrote rules-1440.png
+wrote rules-r3-1440.png
+wrote assistant-1440.png
+wrote limits-1440.png
+wrote for-agents-1440.png
+CLEAN_FACTS {"state":"clean","chips":["No findings"],"findings":0,"words":4,"input":"cp -- \"$src\" \"$dest\""}
+wrote scanner-clean-1440.png
+SHC_FACTS {"chips":["1 high"],"titles":["A shell -c command string is built from an expansion"],"input":"sh -c \"rm -rf $build_dir/*\""}
+wrote scanner-shc-1440.png
+wrote mobile-home-390.png
+wrote mobile-scanner-390.png
+wrote mobile-result-390.png
+MOBILE_OVERFLOW {"width":390,"scrollWidth":390}
+PROBLEMS []

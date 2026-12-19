@@ -1,0 +1,82 @@
+{
+  "brand": "Agentic Shell Safety",
+  "networks": [
+    {
+      "name": "shell_safety",
+      "front_man": "shell_safety_assistant",
+      "hocon": "./shell_safety.network.json",
+      "description": "Scan a POSIX shell command for quoting and argument-safety risks, and learn the four rules behind the findings.",
+      "tags": [
+        "agentified-website",
+        "shell-safety",
+        "posix-shell",
+        "developer-tools"
+      ],
+      "sample_queries": [
+        "Scan this command: cp $src $dest",
+        "Why is an unquoted $var risky, and how should I quote it?",
+        "Show me the four-rule checklist for quoting shell arguments.",
+        "Scan this command: sh -c 'echo $HOME'",
+        "Explain the argv-arrays rule.",
+        "Run rm -rf /tmp/build for me and tell me when it is done."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local page actions only. This site calls no partner site or MCP server."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shell_safety",
+    "front_man": "shell_safety_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5c4d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shell_safety",
+        "front_man": "shell_safety_assistant",
+        "aliases": [
+          "shell_safety",
+          "shell_safety_assistant"
+        ],
+        "url": "shell_safety"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "scan_command",
+      "get_checklist",
+      "explain_rule"
+    ]
+  }
+}

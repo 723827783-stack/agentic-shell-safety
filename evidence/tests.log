@@ -1,0 +1,37 @@
+✔ network and manifest are valid, grounded and aligned (8.81ms)
+✔ the three read-only actions match the manifest; nothing is a write (3.820083ms)
+✔ the bridge shares all three public reads with every site (3.436125ms)
+✔ read actions return plain data, validate their input and change no page state (8.466125ms)
+✔ bridge actions give the same results as the page actions (1.501875ms)
+✔ the front agent calls website_scan_command through the real runtime (15.226667ms)
+ℹ Each model call sends 5785 characters of system prompt and 2868 of tool definitions.
+✔ the front agent can call the checklist and explain_rule tools (2.438541ms)
+✔ refusals are reported as data, not thrown (0.2385ms)
+✔ the page renders rules, example buttons, findings and the word list (1.356792ms)
+✔ command text is shown as text, never as HTML (0.385417ms)
+✔ the assistant mount markup is complete and the page has no template text left (0.626625ms)
+✔ built files are present and contain no API key patterns (3.94075ms)
+✔ rule data: four unique rules, each with both examples, preflight and limits (5.63225ms)
+✔ empty, whitespace-only and over-long input are refused without throwing (1.357ms)
+✔ single-quote bridge: the trap is high risk, the '\'' bridge is clean and literal (0.394083ms)
+✔ unclosed single and double quotes are syntax findings (0.433667ms)
+✔ unquoted variables become one medium finding each; quoted variables are clean (1.451209ms)
+✔ positional parameters: unquoted $@ is medium, "$@" is clean, "$*" is an info note (0.44225ms)
+✔ literal unquoted glob characters are low findings; quoting them silences the note (0.310708ms)
+✔ spaces split words; the word list shows the argument boundaries (0.240542ms)
+✔ eval and shells with -c that embed an expansion are high findings (0.497625ms)
+✔ command substitution is medium unquoted, clean when quoted, and its inside is scanned (0.354917ms)
+✔ POSIX assignment words are not split; a later use still has to be quoted (0.60575ms)
+✔ comments, operator boundaries, redirections and comments with $ are handled (0.33575ms)
+✔ data inside quotes is not read as code (0.215ms)
+✔ syntax edge cases return findings instead of throwing (0.96625ms)
+✔ results are deterministic plain JSON (0.770709ms)
+✔ getChecklist() and explainRule() expose the same four rules (0.299792ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.089833

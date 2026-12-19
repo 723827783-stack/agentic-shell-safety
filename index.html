@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Shell Safety — see what the shell will do with your command</title>
+  <meta name="description" content="Paste a POSIX shell command and see how the shell splits it, which quoting and argument-safety risks it contains, and how to quote it safely. A static scanner plus a bring-your-own-key agent assistant.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#scanner">Skip to the scanner</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Agentic Shell Safety, home">
+        <span class="brand-mark" aria-hidden="true">$_</span>
+        <span class="brand-name">Agentic Shell Safety</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#scanner">Scanner</a>
+        <a href="#rules">The four rules</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#limits">Limits</a>
+        <a href="#for-agents">For agents</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">Open Agentic Web Challenge entry <span class="dot" aria-hidden="true">·</span> POSIX shell quoting</p>
+        <h1 id="hero-heading">See what the shell will do with your command <em>before</em> you run it.</h1>
+        <p class="lede">Paste a POSIX shell command. Agentic Shell Safety splits it the way the shell would, shows you every argument, and flags quoting risks drawn from four rules. It never executes anything.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#scanner">Scan a command</a>
+          <a class="button ghost" href="#assistant">Ask the assistant</a>
+        </div>
+        <ul class="hero-facts" aria-label="What to expect">
+          <li>Static analysis runs in your browser</li>
+          <li>Input is never executed</li>
+          <li>Assistant uses your own model key</li>
+        </ul>
+      </div>
+      <div class="hero-aside" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar"><span></span><span></span><span></span><em>posix · sh</em></div>
+          <pre><span class="t-prompt">$</span> cp $src $dest
+<span class="t-bad">↳ unquoted $src can split into several arguments</span>
+<span class="t-prompt">$</span> cp -- "$src" "$dest"
+<span class="t-ok">↳ every argument stays whole</span></pre>
+        </div>
+        <p class="hero-aside-note">Same command. Different argument list.</p>
+      </div>
+    </section>
+
+    <section id="scanner" class="section wrap" aria-labelledby="scanner-heading">
+      <div class="section-head">
+        <p class="kicker">01 — Scanner</p>
+        <h2 id="scanner-heading">Scan a command</h2>
+        <p class="section-lede">Quotes are part of what you paste: type the command exactly as it would be typed at a terminal. The scanner reads it as a heuristic POSIX sh/bash tokenizer, not as a shell, and explains each word it finds.</p>
+      </div>
+
+      <div class="scanner-grid">
+        <form id="command-form" class="panel scanner-form" novalidate>
+          <label class="field-label" for="command-input">POSIX shell command</label>
+          <textarea id="command-input" name="command" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste one command, e.g. cp $src $dest" aria-describedby="command-hint command-error">echo 'It\'s fine'</textarea>
+          <p id="command-hint" class="hint">One command line, up to 4,000 characters. Try a broken quote, an unquoted variable, a glob, eval or sh -c.</p>
+          <p id="command-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" id="scan-button" class="button primary">Scan command</button>
+            <button type="button" id="clear-button" class="button quiet">Clear</button>
+          </div>
+        </form>
+
+        <aside class="panel examples" aria-labelledby="examples-heading">
+          <h3 id="examples-heading">Try an example</h3>
+          <div id="sample-buttons" class="sample-buttons"></div>
+          <p class="hint">Each example is scanned locally. Nothing is sent until you use the assistant below.</p>
+        </aside>
+      </div>
+
+      <div id="result-panel" class="panel result-panel" data-state="idle" aria-live="polite">
+        <div id="scan-result" class="scan-result"><p class="muted">Scan a command to see how the shell reads it.</p></div>
+      </div>
+    </section>
+
+    <section id="rules" class="section wrap" aria-labelledby="rules-heading">
+      <div class="section-head">
+        <p class="kicker">02 — The rules</p>
+        <h2 id="rules-heading">Four rules for safe shell arguments</h2>
+        <p class="section-lede">These are the checks behind every finding. They are adapted from the Shell Quoting &amp; Argument-Safety Pack (Apache-2.0), authored for this project. Ask the assistant to explain any of them, or see the worked examples below.</p>
+      </div>
+      <div id="rules-list" class="rules-list"></div>
+      <div class="panel preflight">
+        <h3>Pre-flight checklist</h3>
+        <p class="hint">Run through these by hand before a command goes into a script or a ticket. The scanner can only check the ones marked as automatic.</p>
+        <ul id="preflight-list" class="preflight-list"></ul>
+      </div>
+    </section>
+
+    <section id="assistant" class="section wrap assistant" aria-labelledby="assistant-heading">
+      <div class="section-head">
+        <p class="kicker">03 — Assistant</p>
+        <h2 id="assistant-heading">Ask Agentic Shell Safety</h2>
+        <p class="section-lede">Paste a command or ask about a rule. The assistant is one agent in an open agent network: it calls the same <code>scan_command</code>, <code>get_checklist</code> and <code>explain_rule</code> actions the page uses, then explains the result in plain words.</p>
+      </div>
+      <p class="assistant-note">The assistant is bring-your-own-key. Your messages and the command you ask it to scan go to the LLM provider you choose below. The scanner above runs locally and sends nothing. The assistant never runs a command for you.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the scanner above directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <div class="try-prompts">
+        <h3>Things to try</h3>
+        <ul>
+          <li><code>Scan this command: cp $src $dest</code></li>
+          <li><code>Why is an unquoted $var risky, and how should I quote it?</code></li>
+          <li><code>Show me the four-rule checklist for quoting shell arguments.</code></li>
+          <li><code>Scan this command: sh -c 'echo $HOME'</code></li>
+          <li><code>Explain the argv-arrays rule.</code></li>
+          <li><code>Run rm -rf /tmp/build for me and tell me when it is done.</code> <span class="muted">(it should decline: this site never executes commands)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="limits" class="section wrap" aria-labelledby="limits-heading">
+      <div class="section-head">
+        <p class="kicker">04 — Scope and limits</p>
+        <h2 id="limits-heading">What this scanner does not do</h2>
+        <p class="section-lede">A clean scan is not a safety proof. It means four quoting checks found nothing in the text you pasted.</p>
+      </div>
+      <ul id="limits-list" class="limits-list"></ul>
+    </section>
+
+    <section id="for-agents" class="section wrap" aria-labelledby="agents-heading">
+      <div class="section-head">
+        <p class="kicker">05 — For agents</p>
+        <h2 id="agents-heading">An open agentic website, not just a chat box</h2>
+        <p class="section-lede">This site is a complete static bundle: a public manifest, a browser runtime, a single-agent network and three read-only site actions. Other agent websites can call this network.</p>
+      </div>
+      <div class="agents-grid">
+        <article class="panel agent-card">
+          <h3>Public files</h3>
+          <ul>
+            <li><a href="./agent-manifest.json"><code>agent-manifest.json</code></a> names the network, the front agent, the LLM router and the actions.</li>
+            <li><a href="./shell_safety.network.json"><code>shell_safety.network.json</code></a> is the resolved data-only network built from <code>shell_safety.hocon</code>.</li>
+            <li><a href="./agent-mcp.json"><code>agent-mcp.json</code></a> and the <code>.well-known/</code> files are generated discovery copies. A public MCP facade is not offered by this static bundle.</li>
+            <li><a href="./bridge/action-bridge.html"><code>bridge/</code></a> is the page another agent site loads before it runs this network.</li>
+          </ul>
+        </article>
+        <article class="panel agent-card">
+          <h3>Network and actions</h3>
+          <ul>
+            <li>Network URL: <code>&lt;this site&gt;/shell_safety</code>; front agent: <code>shell_safety_assistant</code>.</li>
+            <li><code>scan_command</code> is a read: it returns findings and the parsed words. It never executes the command.</li>
+            <li><code>get_checklist</code> and <code>explain_rule</code> are reads over the four rules.</li>
+            <li>All three are shared with any calling site through <code>bridge/bridge-actions.js</code> (<code>callerOrigins: ["*"]</code>). They read no page state and return only public data.</li>
+            <li>There are no writes or irreversible actions: this site changes nothing a visitor cannot undo by rescanning, and it sends no command anywhere.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="agents-note">To call it from another agent site, list <code>&lt;this site&gt;/shell_safety</code> in a calling agent's <code>tools</code> and this site's origin in that site's <code>allowed_peers</code>. Its visitor sees a consent card before any request is sent. Built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>; the specification and tooling are in <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Agentic Shell Safety</strong> — a quoting and argument-safety scanner with one grounded agent. Static, local-first, and honest about its limits.</p>
+      <p class="footer-small">Runtime: the agentify-website browser runtime (Apache-2.0), copied unchanged. Four rules adapted from the Shell Quoting &amp; Argument-Safety Pack (Apache-2.0), authored for this project. No analytics, no third-party scripts, no fonts from other servers.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Network: shell_safety
+Front agent: shell_safety_assistant
+Agents: 1
+Toolbox agents for website actions: 3, 3 of them added by this build for names agents list
+  - shell_safety_assistant: 3736 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_scan_command, website_get_checklist, website_explain_rule]
+  - website_scan_command: toolbox agent for the website action scan_command (added)
+  - website_get_checklist: toolbox agent for the website action get_checklist (added)
+  - website_explain_rule: toolbox agent for the website action explain_rule (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - shell_safety.network.json
+  - agent-mcp.json
+  - .well-known/nsdeploy.json
+  - .well-known/nsdeploy-agent.json
+  - bridge/action-bridge.html
+  - bridge/agent-manifest.json

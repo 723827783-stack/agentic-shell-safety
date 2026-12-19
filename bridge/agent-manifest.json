@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "shell_safety"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

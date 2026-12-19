@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shell_safety",
+      "front_man": "shell_safety_assistant",
+      "aliases": [
+        "shell_safety",
+        "shell_safety_assistant"
+      ],
+      "url": "shell_safety"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

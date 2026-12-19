@@ -1,0 +1,25 @@
+{
+  "facts": {
+    "title": "Agentic Shell Safety — see what the shell will do with your command",
+    "status": "Assistant needs your AI provider key. Add it in AI model settings below.",
+    "rules": 4,
+    "samples": 7,
+    "findings": 2,
+    "words": 3,
+    "chips": [
+      "2 high"
+    ],
+    "resultTitle": "Scan result",
+    "scannerState": "high",
+    "input": "echo 'It\\'s fine'",
+    "appMounted": "ns-composed-app",
+    "rulesText": [
+      "Embedding a literal single quote",
+      "Spaces, globs and option-like values",
+      "Quote expansions; never re-parse data as code",
+      "Pass argv arrays, not shell strings"
+    ],
+    "docHeight": 7955
+  },
+  "problems": []
+}
