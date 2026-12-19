@@ -159,7 +159,7 @@
         <article class="panel agent-card">
           <h3>Network and actions</h3>
           <ul>
-            <li>Network URL: <code>&lt;this site&gt;/shell_safety</code>; front agent: <code>shell_safety_assistant</code>.</li>
+            <li>Network URL: <code>https://723827783-stack.github.io/agentic-shell-safety/shell_safety</code>; front agent: <code>shell_safety_assistant</code>.</li>
             <li><code>scan_command</code> is a read: it returns findings and the parsed words. It never executes the command.</li>
             <li><code>get_checklist</code> and <code>explain_rule</code> are reads over the four rules.</li>
             <li>All three are shared with any calling site through <code>bridge/bridge-actions.js</code> (<code>callerOrigins: ["*"]</code>). They read no page state and return only public data.</li>
@@ -167,7 +167,7 @@
           </ul>
         </article>
       </div>
-      <p class="agents-note">To call it from another agent site, list <code>&lt;this site&gt;/shell_safety</code> in a calling agent's <code>tools</code> and this site's origin in that site's <code>allowed_peers</code>. Its visitor sees a consent card before any request is sent. Built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>; the specification and tooling are in <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>.</p>
+      <p class="agents-note">To call it from another agent site, list <code>https://723827783-stack.github.io/agentic-shell-safety/shell_safety</code> in a calling agent's <code>tools</code> and this site's origin in that site's <code>allowed_peers</code>. Its visitor sees a consent card before any request is sent. Built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>; the specification and tooling are in <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a>.</p>
     </section>
   </main>
 

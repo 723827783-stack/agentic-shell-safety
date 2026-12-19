@@ -1,19 +1,46 @@
-# Headers for Netlify and compatible static hosts (Cloudflare Pages reads _headers too).
-# Only the public agent files get CORS; nothing here is a business endpoint.
-# The site is fully static: it needs no server, no database, no functions.
 /agent-manifest.json
   Access-Control-Allow-Origin: *
+
+/agentic-shell-safety/agent-manifest.json
+  Access-Control-Allow-Origin: *
+
 /shell_safety.network.json
   Access-Control-Allow-Origin: *
+
+/agentic-shell-safety/shell_safety.network.json
+  Access-Control-Allow-Origin: *
+
 /links.json
   Access-Control-Allow-Origin: *
+
+/agentic-shell-safety/links.json
+  Access-Control-Allow-Origin: *
+
 /agent-mcp.json
   Access-Control-Allow-Origin: *
+
+/agentic-shell-safety/agent-mcp.json
+  Access-Control-Allow-Origin: *
+
 /.well-known/nsdeploy.json
   Access-Control-Allow-Origin: *
+
+/agentic-shell-safety/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+
 /.well-known/nsdeploy-agent.json
   Access-Control-Allow-Origin: *
+
+/agentic-shell-safety/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
 # Do not send X-Frame-Options or frame-ancestors for bridge/: other agent sites load
 # bridge/action-bridge.html in a hidden frame.
+
+/agentic-shell-safety/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+# Do not send X-Frame-Options or frame-ancestors for bridge/: other agent sites load
+# bridge/action-bridge.html in a hidden frame.
+
