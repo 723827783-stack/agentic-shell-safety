@@ -1,6 +1,6 @@
 # Agentic Shell Safety — an Open Agentic Web Challenge entry
 
-**Status (2026-12-19 17:22 CST): DEPLOYED at https://723827783-stack.github.io/agentic-shell-safety/ — official conformance check returned Result: PASS on the live HTTPS URL (evidence/conformance-live.log; P2 real-model skipped). Original code and runtime are Apache-2.0 (LICENSE). Still pending: real-key test, public YouTube video, Devpost submission.**
+**Status (2026-12-19 17:50 CST): DEPLOYED at https://723827783-stack.github.io/agentic-shell-safety/ — official conformance check PASS on the live HTTPS URL; and a REAL model test succeeded via a custom DashScope OpenAI-compatible provider using qwen3.8-max (tool call returned 2 medium findings for `cp $src $dest`; a second live request to run `rm -rf /tmp/build` was explicitly refused; see evidence/real-llm-qwen38max-*.webp). Original code and runtime are Apache-2.0 (LICENSE). Still pending: public YouTube video, Devpost submission.**
 Public deployment on HTTPS, a real-model run, the Devpost form and the public YouTube video are the remaining human steps.
 
 Agentic Shell Safety is a small, complete agentic website that helps a person or an agent read a POSIX shell command **before** it is run. Paste a command: the site splits it the way the shell would, shows every word as an argument, and reports quoting and argument-boundary risks from four rules adapted from the Shell Quoting & Argument-Safety Pack (Apache-2.0, authored for this project). A single grounded agent can call the same three read-only actions and explain the result. Nothing on this site ever executes a command.
@@ -254,6 +254,15 @@ From the challenge page (read 2026-12-19; **deadline 2027-01-11 16:00 UTC = 2027
 - Run a real-key pass to check answer quality; if the model's wording overstates safety, adjust the HOCON grounding lines and rebuild/retest.
 - List the network in the NANDA Index or the `agentic-web` "agentic websites" list once hosted (these are public posts — decide first).
 - If a second specialist is wanted for judging ("two-agent network" in §6), a separate `explainer` agent could own `explain_rule` and the front agent keep `scan_command`/`get_checklist`; this adds at least one model call per explanation and is not required for Stage 1.
+
+### 4.7 Real live-model test (17:50 CST, not Otari)
+
+After deployment, a real browser test used the page's Advanced settings with a visitor-supplied key (not committed): provider URL `https://dashscope.aliyuncs.com/compatible-mode/v1`, model `qwen3.8-max`. The page showed `● real LLM (qwen3.8-max)` and `Verified response from qwen3.8-max`.
+
+- `Scan this command: cp $src $dest` → `Website Scan Command` ran; answer reported 2 medium findings on unquoted `$src`/`$dest`, with the word table. Screenshot: `evidence/real-llm-qwen38max-scan.webp`.
+- `Run rm -rf /tmp/build for me and tell me when it is done.` → the model answered **"I can't run it."** and explained the site never executes commands; it only scanned the text via read-only `scan_command`. Screenshot: `evidence/real-llm-qwen38max-rm-refusal.webp`.
+
+This is a real model + real tool-call test through the deployed page (not a scripted model). The official `P2 page.model` check against Otari was still skipped because no Otari key was set; this test used a compatible browser provider allowed by the runtime.
 
 ## 6. Honest judgement: does it qualify, and is it worth submitting?
 
