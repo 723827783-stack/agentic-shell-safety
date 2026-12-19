@@ -1,6 +1,6 @@
 # Agentic Shell Safety — an Open Agentic Web Challenge entry
 
-**Status (2026-12-19 17:15 CST): built and verified locally. Original code is Apache-2.0 (LICENSE); runtime is Apache-2.0. Public deployment and Devpost submission are pending.**
+**Status (2026-12-19 17:22 CST): DEPLOYED at https://723827783-stack.github.io/agentic-shell-safety/ — official conformance check returned Result: PASS on the live HTTPS URL (evidence/conformance-live.log; P2 real-model skipped). Original code and runtime are Apache-2.0 (LICENSE). Still pending: real-key test, public YouTube video, Devpost submission.**
 Public deployment on HTTPS, a real-model run, the Devpost form and the public YouTube video are the remaining human steps.
 
 Agentic Shell Safety is a small, complete agentic website that helps a person or an agent read a POSIX shell command **before** it is run. Paste a command: the site splits it the way the shell would, shows every word as an argument, and reports quoting and argument-boundary risks from four rules adapted from the Shell Quoting & Argument-Safety Pack (Apache-2.0, authored for this project). A single grounded agent can call the same three read-only actions and explain the result. Nothing on this site ever executes a command.
